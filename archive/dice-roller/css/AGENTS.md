@@ -14,13 +14,13 @@
 ## For AI Agents
 
 ### Working In This Directory
-- `dice-3d/css/style.css`는 이 파일에 `.mode-nav` 블록이 추가된 버전 — 그대로 덮어쓰면 nav가 사라진다
+- `dice-3d/css/style.css`는 모바일·기록 UI로 별도 재설계된 라이브 스타일 — 이 아카이브 CSS를 덮어쓰거나 동기화하지 않는다
 - `#webgl-error`는 `display: none`이 기본이고, `:not([hidden])` 셀렉터로 `display: flex`를 활성화 — HTML `hidden` 속성과 CSS `display: flex` 충돌 방지 패턴
 - 컨트롤 버튼(`.count-btn`, `.sides-btn`)은 `.active` 클래스로 선택 상태 표시
 - Three.js 캔버스(`#dice-canvas`)는 `position: absolute`로 전체 화면 차지
 
 ### Testing Requirements
-- 로컬 서버(`npx serve -l 3460 .`)로 `index.html` 을 열어 레이아웃 확인 — `file://` 은 JS 모듈이 죽어 캔버스·에러 오버레이가 안 뜬다
+- 이 디렉터리에서는 `npx serve -l 3460 ..`로 standalone 루트를 서비스하고 `http://localhost:3460/`에서 레이아웃 확인 — `file://`은 JS 모듈이 죽어 캔버스·에러 오버레이가 안 뜬다
 - 480px 이하 뷰포트에서 반응형 동작 확인
 
 ### Common Patterns

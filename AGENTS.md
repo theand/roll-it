@@ -31,7 +31,7 @@ npx serve -l 3461 archive/dice-roller
 | `index.html` | 윷 던지기. 인라인 CSS/JS 단일 파일. 윷가락 4개를 CSS 3D `rotateX`로 뒤집어 평/원면 결정 |
 | `dice.html` | 2D 주사위. 인라인 단일 파일. `DOT_MAP`으로 pip 배치, 1~2개 굴림 + 합계/더블 표시 |
 | `dice-3d/` | Three.js 3D 주사위(D6/D8/D12/D20, 최대 4개). ES module + CDN importmap |
-| `archive/dice-roller/` | `dice-3d/`의 원본 standalone 프로젝트 + 유일한 자동 테스트. 자체 AGENTS.md 계층 보유 |
+| `archive/dice-roller/` | `dice-3d/`의 원본 standalone 프로젝트 + `Dice` 클래스 내부의 유일한 자동 테스트. 자체 AGENTS.md 계층 보유 |
 
 ## Architecture
 
@@ -51,7 +51,7 @@ npx serve -l 3461 archive/dice-roller
 - `dice-3d/js/dice.js`는 `archive/dice-roller/js/dice.js`와 바이트 단위로 동일한 사본이다. 한쪽만 고치면 아카이브 테스트가 검증하는 대상과 갈라진다 — 고칠 때 사본 관계를 유지할지 먼저 정하고, 유지하지 않기로 했다면 커밋 메시지에 그 결정을 남긴다.
 - 3D 주사위 내부 물리 회귀 검증은 `archive/dice-roller/tests/dice.test.html`을 쓴다. 세 모드의 UI·기록·결과·반응형 검증은 루트 서버 3460을 띄운 뒤 `browser-cdp-pw run < tests/browser-smoke.py`로 실행한다(browser-cdp 스킬 필요).
 - `archive/dice-roller/` 안에는 별도 `.git` 이 있다 — 그 디렉터리를 cwd 로 git 을 돌리면 roll-it 이 아니라 아카이브 원본 저장소에 적용된다. 아카이브 파일의 git 작업은 repo 루트에서 경로를 지정해 한다.
-- CSS는 이미 갈라져 있다 — `dice-3d/css/style.css`는 아카이브 원본에 `.mode-nav` 블록이 추가된 버전이라, 아카이브 CSS로 덮어쓰면 nav가 사라진다.
+- CSS는 의도적으로 갈라져 있다 — `dice-3d/css/style.css`는 모바일·기록·접근성 UI를 포함한 라이브 스타일이고, 아카이브 CSS는 standalone 코스믹 테마다. 서로 덮어쓰거나 동기화하지 않는다.
 - 렌더는 초기 회전과 굴림 결과 때문에 비결정적이다. `dice.js`의 `_colorOffset`도 랜덤이지만 현재 UI는 `main.js`에서 주사위별 단색으로 덮어쓴다. **스크린샷 A/B 비교로 시각 회귀를 판정할 수 없다.** 아카이브의 15개 assertion은 개수·범위·면접촉·dispose만 보고 외형과 라벨 값은 검사하지 않는다.
 - 헤드리스로 3D 를 검증하려면 소프트웨어 WebGL 이 필요하다 — Chrome 에 `--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`. 루프가 살아있는지는 ROLL 후 `#roll-btn` 이 다시 활성화되는지로 본다: delta 가 0이면 `roll()` 의 Promise 가 resolve 되지 않아 영구 disabled 로 남는다.
 - 애니메이션 루프는 `THREE.Timer`를 쓴다. `update()` 후 `getDelta()`를 읽고, `timer.connect(document)`와 최대 0.05초 delta로 탭 복귀를 보호한다. reduced-motion에서는 동일 물리를 빠르게 진행하고 중간 렌더를 생략한다. 아카이브 main.js에는 이 UI 개선을 복제하지 않는다.

@@ -14,13 +14,13 @@
 ## For AI Agents
 
 ### Working In This Directory
-- `file://` 프로토콜에서 ES Module CORS 에러 발생 — 반드시 HTTP 서버(`npx serve -l 3460 .`)로 실행
+- `file://` 프로토콜에서 ES Module CORS 에러 발생 — 이 디렉터리에서는 `npx serve -l 3460 ..`로 standalone 루트를 서비스
 - 테스트 URL: `http://localhost:3460/tests/dice.test.html`
 - 테스트 프레임워크 없이 커스텀 `assert()` 함수 사용 (pass=초록, fail=빨강)
 - `completeRoll()` 헬퍼: `setInterval`로 `dice.update(0.1)`을 반복 호출하여 애니메이션 완료까지 구동
 
 ### Testing Requirements
-- `dice-3d/`에는 테스트가 없어, 이 파일이 3D 주사위 로직의 유일한 회귀 검증 수단이다
+- `dice-3d/`에는 `Dice` 클래스 단위 테스트가 없어, 이 파일이 생성·결과 범위·면 접촉·dispose의 유일한 자동 회귀 검증이다
 - 새 Dice 기능 추가 시 이 파일에 테스트 케이스 추가
 - 모든 테스트가 pass한 뒤에만 커밋
 

@@ -1,8 +1,8 @@
 # Cosmic Dice Roller
 
 > **아카이브됨** — `dice-3d/`로 통합된 원본 standalone 프로젝트(`afb4bf8`, `ceb4041`).
-> 라이브 코드는 `../../dice-3d/`이고, 여기서 계속 쓰이는 것은 `tests/dice.test.html`뿐이다.
-> `js/dice.js`가 `dice-3d/js/dice.js`와 동일 사본이라 이 테스트가 3D 주사위 로직의 유일한 검증 수단이다.
+> 라이브 코드는 `../../dice-3d/`이고, 이 아카이브에서 실행 검증에 계속 쓰는 것은 `tests/dice.test.html`과 테스트 대상 사본 `js/dice.js`다.
+> 두 `dice.js`는 바이트 동일하며, 이 테스트가 `Dice` 클래스 내부의 유일한 자동 회귀 검증이다.
 
 ## Purpose
 D6/D8/D12/D20 3D 주사위를 최대 4개까지 동시에 굴릴 수 있는 코스믹 테마 웹앱. Three.js + 바닐라 JS, 빌드 도구 없이 CDN import map으로 구성.
