@@ -40,6 +40,7 @@ npx serve -l 3461 archive/dice-roller
 - `dice-3d/js/dice.js`가 `Dice` 클래스(다면체 지오메트리, 면별 머터리얼, 낙하+바운스 물리, 결과 스프라이트)를 export 한다. `main.js`는 씬/조명/반응형 카메라, 표시용 재질 조정, UI, 합계·기록, 애니메이션 루프를 담당한다.
 - 세 모드의 최근 30회 기록은 모드별 `sessionStorage` 키로 보관한다. 같은 탭에서 이동·새로고침하면 복원되며, 저장 실패 시 현재 화면의 던지기는 계속 동작한다.
 - 공통 화면 CSS도 자기완결 파일 제약 때문에 세 곳에 복제되어 있다. 디자인 기준은 `DESIGN.md`, 브라우저 회귀 검사는 `tests/browser-smoke.py`를 참고한다.
+- `docs/plans/`에는 진행 중 문서만 두며, 완료한 plan·audit과 결합 산출물은 원래 basename을 유지해 `docs/archive/<YYYY-qN>/`로 함께 옮긴다.
 
 ## Gotchas
 
