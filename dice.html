@@ -68,6 +68,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     gap:20px;
 }
 .brand {
+    min-height:44px;
     font-size:28px;
     font-weight:850;
     letter-spacing:-.04em;
@@ -93,6 +94,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     border-radius:12px;
 }
 .mode-nav a {
+    min-width:44px;
     min-height:44px;
     display:flex;
     align-items:center;
@@ -449,12 +451,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 }
 @media(max-width:760px) {
     .container {
-        padding:18px 18px max(28px,env(safe-area-inset-bottom));
+        padding:12px 18px max(28px,env(safe-area-inset-bottom));
     }
     .site-header {
         flex-wrap:wrap;
-        gap:18px;
-        margin-bottom:25px;
+        gap:10px;
+        margin-bottom:18px;
     }
     .brand {
         font-size:26px;
@@ -468,13 +470,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     }
     .mode-nav a {
         flex:1;
-        padding:0 8px;
+        padding:0 6px;
+        word-break:keep-all;
+    }
+    .mode-nav a:last-child {
+        min-width:max-content;
     }
     .page-heading {
         align-items:flex-start;
         flex-direction:column;
         gap:5px;
-        margin-bottom:18px;
+        margin-bottom:14px;
     }
     .page-heading h1 {
         font-size:26px;
@@ -517,6 +523,25 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
         margin-top:8px;
     }
 }
+@media(max-width:760px) and (max-height:700px) {
+    .brand {
+        width:44px;
+        justify-content:center;
+        font-size:0;
+        gap:0;
+    }
+    .brand-note { display:none; }
+    .mode-nav { flex:1; }
+    .site-header { margin-bottom:12px; }
+    .controls { padding-top:8px; }
+    .control-row { margin-bottom:8px; }
+}
+@media(max-width:760px) and (max-height:620px) {
+    .page-heading {
+        position:absolute;
+        clip-path:inset(50%);
+    }
+}
 @media(min-width:761px) and (max-width:950px) {
     .workspace {
         grid-template-columns:minmax(0,1fr) 245px;
@@ -531,6 +556,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     .mode-nav a {
         padding:0 14px;
     }
+}
+@media(min-width:761px) and (max-height:860px) {
+    .container { padding-top:16px; }
+    .site-header { margin-bottom:18px; }
+    .page-heading { margin-bottom:14px; }
 }
 @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {

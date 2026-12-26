@@ -101,16 +101,21 @@ for route, name, button in [('/', 'yut', '#throw-btn'), ('/dice.html', 'dice', '
     top = p.locator(button).bounding_box()['y']
     roll(button)
     check(p.locator(button).bounding_box()['y'] == top, f'{name} phone action stays in place')
-    for width, height, device in [(390, 844, 'phone'), (834, 1112, 'tablet'), (1194, 834, 'landscape'), (320, 740, 'small')]:
+    for width, height, device in [
+        (390, 844, 'phone'), (834, 1112, 'tablet'), (1194, 834, 'landscape'),
+        (320, 740, 'small'), (375, 667, 'short'), (320, 568, 'compact'),
+        (1024, 768, 'compact-tablet'),
+    ]:
         p.set_viewport_size({'width': width, 'height': height})
         p.evaluate('scrollTo(0, 0)')
         p.evaluate('() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
         p.screenshot(path=str(artifacts / f'{name}-{device}.png'), full_page=True)
         check(p.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{name} {device} no horizontal overflow')
-        check(p.locator(button).bounding_box()['height'] >= 44, f'{name} {device} touch target')
-        if device in ['phone', 'small']:
-            rect = p.locator(button).bounding_box()
-            check(rect['y'] + rect['height'] <= height, f'{name} {device} action visible without scrolling')
+        check(p.locator('button:visible, a:visible, summary:visible').evaluate_all(
+            'els => els.every(e => e.offsetWidth >= 44 && e.offsetHeight >= 44)'
+        ), f'{name} {device} touch targets')
+        rect = p.locator(button).bounding_box()
+        check(rect['y'] + rect['height'] <= height, f'{name} {device} action visible without scrolling')
 
 check(not errors, 'No browser errors: ' + str(errors))
 p.goto(base + '/dice.html')
