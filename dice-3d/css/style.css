@@ -555,8 +555,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 }
 #webgl-error {
     position:absolute;
-    inset:0;
-    background:#18594f;
+    inset:18px;
+    z-index:2;
+    background:var(--table);
     display:flex;
     flex-direction:column;
     align-items:center;

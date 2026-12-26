@@ -32,17 +32,17 @@
 <div class="play-field">
 <div id="result-area" aria-live="polite" aria-atomic="true">
 <div id="result-name" class="clr-ready">준비하는 중</div>
-<div id="result-desc">주사위를 불러오고 있어요</div>
+<div id="result-desc"></div>
 <div id="result-extra">
 </div>
 </div>
 <div id="canvas-stage">
 <canvas id="dice-canvas" aria-label="3D 주사위 놀이 공간">
 </canvas>
-<div id="webgl-error" role="alert" hidden>
-<p>3D 화면을 불러오지 못했어요.<br>연결을 확인하고 새로고침해 주세요.</p>
-<a href="../dice.html">2D 주사위로 놀기</a>
 </div>
+<div id="webgl-error" role="alert" hidden>
+<p>3D 화면을 표시할 수 없어요.<br>연결을 확인하고 새로고침해 주세요.</p>
+<a href="../dice.html">2D 주사위로 전환</a>
 </div>
 </div>
 <div class="controls" id="controls" inert>
@@ -66,7 +66,7 @@
 </div>
 <button type="button" id="roll-btn" disabled>불러오는 중…</button>
 </div>
-<p class="keyboard-hint">Space 또는 Enter 키로도 던질 수 있어요</p>
+<p class="keyboard-hint">Space 또는 Enter로 던지기</p>
 </section>
 <aside id="history-section" aria-label="최근 던지기 기록" hidden>
 <div class="history-header">
@@ -77,9 +77,7 @@
 <div id="history-list">
 <div class="history-empty">아직 기록이 없어요</div>
 </div>
-<p class="history-note">최근 30회 · 이 탭에서 모드를 바꿔도 유지돼요.</p>
-<p id="storage-note" class="history-note" role="status">
-</p>
+<p id="storage-note" class="history-note" role="status">이 탭에 최근 30회 기록을 저장해요.</p>
 </aside>
 </div>
 </main>
@@ -88,8 +86,7 @@
 <script type="module">
   import('./js/main.js').catch(() => {
     document.getElementById('webgl-error').hidden = false;
-    document.getElementById('result-name').textContent = '연결을 확인해 주세요';
-    document.getElementById('result-desc').textContent = '아래에서 2D 주사위로 전환할 수 있어요';
+    document.getElementById('result-name').textContent = '';
     document.getElementById('roll-btn').textContent = '3D 사용 불가';
     document.querySelectorAll('#controls button').forEach(button => button.disabled = true);
     document.getElementById('controls').inert = false;

@@ -231,14 +231,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     opacity:.6;
     z-index:-1;
 }
-.field-caption {
-    color:#d1e6db;
-    font-size:12px;
-    position:relative;
-    z-index:1;
-    line-height:1.6;
-    text-align:center;
-}
 .controls {
     padding-top:18px;
 }
@@ -676,7 +668,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 <div class="die hidden" id="die-1" role="img" aria-label="주사위 1">
 </div>
 </div>
-<p class="field-caption">눈의 합계를 한눈에 · 같은 숫자가 나오면 더블</p>
 </div>
 <div class="controls">
 <div class="control-row">
@@ -688,7 +679,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 </div>
 <button type="button" id="roll-btn">주사위 던지기</button>
 </div>
-<p class="keyboard-hint">Space 또는 Enter 키로도 던질 수 있어요</p>
+<p class="keyboard-hint">Space 또는 Enter로 던지기</p>
 </section>
 <aside id="history-section" aria-label="최근 던지기 기록">
 <div class="history-header">
@@ -699,9 +690,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 <div id="history-list">
 <div class="history-empty">아직 기록이 없어요</div>
 </div>
-<p class="history-note">최근 30회 · 이 탭에서 모드를 바꿔도 유지돼요.</p>
-<p id="storage-note" class="history-note" role="status">
-</p>
+<p id="storage-note" class="history-note" role="status">이 탭에 최근 30회 기록을 저장해요.</p>
 </aside>
 </div>
 </main>
@@ -772,9 +761,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
                 btn.setAttribute('aria-pressed', String(Number(btn.dataset.count) === n));
             });
             dieEls[1].classList.toggle('hidden', n === 1);
-            resultName.textContent = '준비';
+            resultName.textContent = '준비됐나요?';
             resultName.className = 'clr-ready';
-            resultDesc.textContent = n + '개를 굴려볼까요?';
+            resultDesc.textContent = '';
             resultExtra.classList.remove('show');
         }
 
@@ -917,7 +906,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 
         function saveHistory() {
             try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(hist)); }
-            catch { $('storage-note').textContent = '이 브라우저에서는 이동 후 기록을 유지할 수 없어요.'; }
+            catch { $('storage-note').textContent = '화면을 이동하면 기록을 유지할 수 없어요.'; }
         }
         function readHistory() {
             try {

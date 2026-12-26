@@ -711,12 +711,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 </div>
 <div id="sticks-area" aria-hidden="true">
 </div>
-<p class="field-caption">표시된 윷가락 하나만 뒤집히면 빽도</p>
+<p class="field-caption">X 표시가 있는 윷가락만 평평한 면이면 빽도</p>
 </div>
 <div class="controls">
 <button type="button" id="throw-btn">윷 던지기</button>
 </div>
-<p class="keyboard-hint">Space 또는 Enter 키로도 던질 수 있어요</p>
+<p class="keyboard-hint">Space 또는 Enter로 던지기</p>
 <details class="rules">
 <summary>윷놀이 결과 읽는 법</summary>
 <p>도 1칸 · 개 2칸 · 걸 3칸 · 윷 4칸 · 모 5칸.<br>윷과 모는 한 번 더 던져요. X가 표시된 윷가락만 평평한 면이면 빽도, 한 칸 뒤로 가요.</p>
@@ -731,9 +731,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 <div id="history-list">
 <div class="history-empty">아직 기록이 없어요</div>
 </div>
-<p class="history-note">최근 30회 · 이 탭에서 모드를 바꿔도 유지돼요.</p>
-<p id="storage-note" class="history-note" role="status">
-</p>
+<p id="storage-note" class="history-note" role="status">이 탭에 최근 30회 기록을 저장해요.</p>
 </aside>
 </div>
 </main>
@@ -948,7 +946,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 
         function saveHistory() {
             try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(hist)); }
-            catch { $('storage-note').textContent = '이 브라우저에서는 이동 후 기록을 유지할 수 없어요.'; }
+            catch { $('storage-note').textContent = '화면을 이동하면 기록을 유지할 수 없어요.'; }
         }
         function readHistory() {
             try {

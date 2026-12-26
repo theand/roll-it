@@ -46,7 +46,7 @@ const selectors = document.querySelectorAll('.count-btn, .sides-btn');
 
 function saveHistory() {
   try { sessionStorage.setItem(storageKey, JSON.stringify(history)); }
-  catch { $('storage-note').textContent = '이 브라우저에서는 이동 후 기록을 유지할 수 없어요.'; }
+  catch { $('storage-note').textContent = '화면을 이동하면 기록을 유지할 수 없어요.'; }
 }
 
 function element(tag, className, text) {
@@ -98,7 +98,7 @@ function rebuildDice() {
   });
   $('result-name').textContent = '준비됐나요?';
   $('result-name').className = 'clr-ready';
-  $('result-desc').textContent = `D${diceSides} · ${diceCount}개를 굴려볼까요?`;
+  $('result-desc').textContent = `D${diceSides} ${diceCount}개`;
   resize();
 }
 
@@ -124,7 +124,7 @@ async function roll() {
   $('result-area').setAttribute('aria-busy', 'true');
   $('result-name').className = 'clr-ready';
   $('result-name').textContent = '두근두근';
-  $('result-desc').textContent = '어떤 숫자가 나올까요?';
+  $('result-desc').textContent = '';
   try {
     const values = await Promise.all(diceArray.map(d => d.roll()));
     if (contextLost) return;
