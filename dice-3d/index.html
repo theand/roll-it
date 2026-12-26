@@ -45,7 +45,7 @@
 </div>
 </div>
 </div>
-<div class="controls" id="controls">
+<div class="controls" id="controls" inert>
 <div class="control-row">
 <span class="dice-label" id="sides-label">면 수</span>
 <div class="choice-group" id="dice-sides" role="group" aria-labelledby="sides-label">
@@ -68,7 +68,7 @@
 </div>
 <p class="keyboard-hint">Space 또는 Enter 키로도 던질 수 있어요</p>
 </section>
-<aside id="history-section" aria-label="최근 던지기 기록">
+<aside id="history-section" aria-label="최근 던지기 기록" hidden>
 <div class="history-header">
 <h2>최근 기록 <span id="history-count">0회</span>
 </h2>
@@ -92,6 +92,7 @@
     document.getElementById('result-desc').textContent = '아래에서 2D 주사위로 전환할 수 있어요';
     document.getElementById('roll-btn').textContent = '3D 사용 불가';
     document.querySelectorAll('#controls button').forEach(button => button.disabled = true);
+    document.getElementById('controls').inert = false;
   });
 </script>
 </body>

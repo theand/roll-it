@@ -28,7 +28,7 @@ button {
     font:inherit;
     cursor:pointer;
 }
-button:disabled {
+button:disabled,.controls[inert] .choice-group {
     cursor:wait;
     opacity:.55;
 }

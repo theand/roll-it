@@ -58,6 +58,8 @@ roll('#roll-btn')
 check(p.locator('#result-name').inner_text() == '12', 'Two dice sum')
 check(p.locator('#result-extra').evaluate("e => e.classList.contains('show')"), 'Double indicator')
 check(p.locator('#die-1').get_attribute('aria-label') == '주사위 6', 'Accessible die value')
+p.locator('[data-count="2"]').click()
+check(p.locator('#result-name').inner_text() == '12', 'Reselecting the 2D count preserves the result')
 p.reload()
 check(p.locator('.history-item').count() == 1, '2D history restored')
 p.locator('[data-count="2"]').click()
@@ -77,6 +79,9 @@ for sides in [6, 8, 12, 20]:
     values = p.locator('.history-item').first.locator('.mini-die').all_text_contents()
     check(len(values) == 4 and all(1 <= int(v) <= sides for v in values), f'Four D{sides} results in range')
     check(int(p.locator('#result-name').inner_text()) == sum(map(int, values)), f'D{sides} sum matches dice')
+p.locator('[data-count="4"]').click()
+p.locator('[data-sides="20"]').click()
+check(p.locator('#result-name').inner_text() == str(sum(map(int, values))), 'Reselecting 3D options preserves the result')
 p.reload()
 p.wait_for_function("!document.querySelector('#roll-btn').disabled")
 check(p.locator('.history-item').count() == 4, '3D history restored')
@@ -86,13 +91,16 @@ check(p.locator('.history-item').count() == 5, 'Normal 3D animation resolves')
 p.emulate_media(reduced_motion='reduce')
 
 for route, name, button in [('/', 'yut', '#throw-btn'), ('/dice.html', 'dice', '#roll-btn'), ('/dice-3d/', '3d', '#roll-btn')]:
+    p.set_viewport_size({'width': 390, 'height': 844})
     p.goto(base + route)
     p.wait_for_function('(id) => !document.querySelector(id).disabled', arg=button)
     if name == '3d':
         p.locator('[data-count="4"]').click()
     elif name == 'dice':
         p.locator('[data-count="2"]').click()
+    top = p.locator(button).bounding_box()['y']
     roll(button)
+    check(p.locator(button).bounding_box()['y'] == top, f'{name} phone action stays in place')
     for width, height, device in [(390, 844, 'phone'), (834, 1112, 'tablet'), (1194, 834, 'landscape'), (320, 740, 'small')]:
         p.set_viewport_size({'width': width, 'height': height})
         p.evaluate('scrollTo(0, 0)')

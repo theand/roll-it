@@ -103,7 +103,7 @@ function rebuildDice() {
 }
 
 selectors.forEach(btn => btn.addEventListener('click', () => {
-  if (isRolling || contextLost) return;
+  if (isRolling || contextLost || btn.classList.contains('active')) return;
   if (btn.dataset.count) diceCount = Number(btn.dataset.count);
   else diceSides = Number(btn.dataset.sides);
   selectors.forEach(control => {
@@ -191,6 +191,8 @@ function animate() {
 new ResizeObserver(resize).observe(stage);
 rebuildDice();
 renderHistory();
+$('history-section').hidden = false;
+$('controls').inert = false;
 rollBtn.disabled = false;
 rollBtn.textContent = '주사위 던지기';
 animate();

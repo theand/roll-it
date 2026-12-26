@@ -160,7 +160,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
     position:relative;
     z-index:1;
     text-align:center;
-    min-height:128px;
+    min-height:136px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -499,15 +499,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
         padding:24px 18px 20px;
     }
     #result-area {
-        min-height:110px;
+        min-height:128px;
     }
     #result-name {
         font-size:56px;
     }
     #sticks-area,#dice-area {
-        min-height:175px;
+        min-height:160px;
         gap:18px;
-        padding:24px 0 18px;
+        padding:20px 0 18px;
     }
     .controls {
         padding-top:16px;
@@ -686,10 +686,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 <button type="button" class="toggle-btn" data-count="2" aria-pressed="false">2개</button>
 </div>
 </div>
-<button type="button" id="roll-btn">주사위 던지기 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</button>
+<button type="button" id="roll-btn">주사위 던지기</button>
 </div>
 <p class="keyboard-hint">Space 또는 Enter 키로도 던질 수 있어요</p>
 </section>
@@ -768,6 +765,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
         }
 
         function setDiceCount(n) {
+            if (n === diceCount) return;
             diceCount = n;
             toggleBtns.forEach(function(btn) {
                 btn.classList.toggle('active', Number(btn.dataset.count) === n);
